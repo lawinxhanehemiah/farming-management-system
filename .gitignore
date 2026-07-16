@@ -1,0 +1,26 @@
+# PHP Project .gitignore 
+# Environment files 
+.env 
+.env.local 
+# IDE files 
+.vscode/ 
+.idea/ 
+# OS files 
+.DS_Store 
+Thumbs.db 
+# Logs 
+*.log 
+error_log 
+# Uploads 
+uploads/ 
+uploads/* 
+# Database 
+*.sql 
+*.sql.gz 
+# Composer 
+vendor/ 
+composer.lock 
+# Cache 
+cache/ 
+tmp/ 
+temp/ 

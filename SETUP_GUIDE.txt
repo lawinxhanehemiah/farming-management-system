@@ -1,0 +1,134 @@
+============================================================
+M&M AGRIVENTURES - FARM MANAGEMENT SYSTEM (WEB EDITION)
+MAELEKEZO YA KUSAKINISHA (XAMPP + PHP + MySQL)
+============================================================
+Toleo hili: AWAMU YA 1 + 2
+  Awamu 1: Login + Dashboard
+  Awamu 2: Cattle Register, Pig Register, Cashbook, Sales, Expenses
+           (Ongeza / Hariri / Futa / Filter - zote zinafanya kazi)
+
+------------------------------------------------------------
+HATUA 1: Hakikisha XAMPP iko tayari
+------------------------------------------------------------
+1. Fungua XAMPP Control Panel.
+2. Bonyeza "Start" kwenye Apache na MySQL (zote mbili zionyeshe
+   rangi ya kijani).
+
+------------------------------------------------------------
+HATUA 2: Weka faili za mfumo mahali sahihi
+------------------------------------------------------------
+1. Nakili (copy) folda nzima "mm_agriventures" uliyopewa.
+2. Bandika (paste) ndani ya folda ya XAMPP:
+      Windows:  C:\xampp\htdocs\
+      Mac:      /Applications/XAMPP/htdocs/
+   Matokeo yawe:  C:\xampp\htdocs\mm_agriventures\
+
+------------------------------------------------------------
+HATUA 3: Tengeneza Database
+------------------------------------------------------------
+1. Fungua browser, nenda:  http://localhost/phpmyadmin
+2. Bonyeza "New" (upande wa kushoto).
+3. Andika jina la database:  mm_agriventures
+4. Bonyeza "Create".
+5. Bonyeza database hiyo uliyounda, kisha kichupo "Import".
+6. Bonyeza "Choose File", chagua faili:  db.sql
+   (kilichopo ndani ya folda ya mm_agriventures)
+7. Bonyeza "Go" / "Import" chini ya ukurasa.
+   -> Jedwali (tables) zote 15 zitaundwa kiotomatiki.
+
+------------------------------------------------------------
+HATUA 4: Angalia config.php (kama una password ya MySQL)
+------------------------------------------------------------
+Default ya XAMPP haina password (user=root, password tupu).
+Kama umebadilisha password ya MySQL yako, fungua faili:
+   mm_agriventures/config.php
+na badilisha mstari:
+   define('DB_PASS', '');
+kuwa:
+   define('DB_PASS', 'password_yako_hapa');
+
+------------------------------------------------------------
+HATUA 5: Endesha Setup (mara MOJA tu)
+------------------------------------------------------------
+1. Kwenye browser, nenda:
+      http://localhost/mm_agriventures/setup.php
+2. Itaonyesha "Setup imekamilika kwa mafanikio" na kuonyesha
+   majina ya akaunti za awali.
+3. MUHIMU SANA: Baada ya hapo, FUTA faili "setup.php" kutoka
+   kwenye folda (kwa usalama, ili mtu mwingine asiweze
+   kuendesha tena na kuvuruga data).
+
+------------------------------------------------------------
+HATUA 6: Ingia kwenye Mfumo
+------------------------------------------------------------
+Nenda:  http://localhost/mm_agriventures/login.php
+
+Akaunti za awali (BADILISHA PASSWORD MARA MOJA UNAPOWEZA):
+   Admin    -> username: admin     password: admin123
+   Manager  -> username: manager   password: manager123
+   Cashier  -> username: cashier   password: cashier123
+
+------------------------------------------------------------
+KURASA ZILIZOPO SASA (Awamu 1 + 2)
+------------------------------------------------------------
+- dashboard.php  -> Home Dashboard (KPI zote, live)
+- cattle.php     -> Cattle Register (Admin/Manager pekee)
+- pigs.php       -> Pig Master Register (Admin/Manager pekee)
+- cashbook.php   -> Daily Cashbook (kila role) - Balance ya moja kwa moja
+- sales.php      -> Sales Register (kila role)
+- expenses.php   -> Expense Register (kila role)
+
+Kumbuka: Cashier hawezi kuona Cattle/Pig Register kwa makusudi
+(huyo ni mtumiaji wa fedha tu) - hii inaendana na ile dhana ya
+"Roles" tuliyojadili awali (Admin/Manager/Cashier).
+
+------------------------------------------------------------
+JINSI YA KUBADILISHA PASSWORD (kwa sasa - kwa mkono)
+------------------------------------------------------------
+Awamu hii bado haina ukurasa wa "Badilisha Password" kwenye
+mfumo wenyewe (utaongezwa awamu ijayo). Kwa sasa:
+1. Fungua phpMyAdmin -> database mm_agriventures -> jedwali "users"
+2. Hili si rahisi kwa mtu asiyejua PHP - ni bora kumsubiri
+   developer (wewe) uongeze ukurasa wa "Change Password" awamu
+   ijayo badala ya kuhariri moja kwa moja kwenye database.
+
+------------------------------------------------------------
+KUONGEZA MTUMIAJI MPYA (Admin/Manager/Cashier)
+------------------------------------------------------------
+Awamu hii bado hauna ukurasa wa "User Management" kwenye
+mfumo wenyewe. Hii itaongezwa kwenye Awamu ya 3.
+
+------------------------------------------------------------
+MUUNDO WA FAILI (kwa marejeo yako - IT)
+------------------------------------------------------------
+mm_agriventures/
+  config.php          - Mipangilio ya database
+  db.sql              - Muundo wa jedwali zote (import kwenye phpMyAdmin)
+  setup.php           - Inatengeneza users + sample data (futa baada ya kutumia)
+  index.php           - Inaelekeza kwa login au dashboard
+  login.php           - Ukurasa wa kuingia
+  logout.php          - Kutoka kwenye akaunti
+  dashboard.php       - Ukurasa mkuu wenye KPI cards (queries za live)
+  cattle.php          - Cattle Register (CRUD)
+  pigs.php            - Pig Master Register (CRUD)
+  cashbook.php        - Daily Cashbook (CRUD + running balance)
+  sales.php           - Sales Register (CRUD)
+  expenses.php        - Expense Register (CRUD)
+  includes/auth.php       - Session/Login/Role logic
+  includes/csrf.php       - Ulinzi wa fomu (CSRF token)
+  includes/nav.php        - Menu ya juu inayotumika kurasa zote
+  includes/functions.php  - Vitendea kazi vidogo (h(), money())
+  assets/css/style.css    - Muonekano (rangi, kadi, majedwali, fomu)
+
+------------------------------------------------------------
+INAYOFUATA (Awamu ya 3 - tukikubaliana)
+------------------------------------------------------------
+- Feed Stock Register, Medicine Register (na tahadhari)
+- Employee Register na Payroll
+- Ukurasa wa "Badilisha Password" na "User Management"
+- Profit & Loss / Cash Flow / Balance Sheet (web reports)
+- Invoice/Receipt ya kuchapisha
+
+============================================================
+Maswali yoyote - rudi kwenye mazungumzo na developer wako.
+============================================================
